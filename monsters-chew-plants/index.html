@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monsters Chew Plants</title>
+<meta name="description" content="A lane-defense garden battle: plant your defenders, harvest sun, and stop the monster horde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-wrap">
+  <header class="hud">
+    <div class="hud-left">
+      <div class="sun-counter">
+        <span class="sun-icon"></span>
+        <span id="sunCount">50</span>
+      </div>
+      <button id="shovelBtn" class="tool-btn" type="button" aria-label="Shovel: remove a plant">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 3l4 4-9.5 9.5a3 3 0 0 1-4 4L4 17l4.5-3.5a3 3 0 0 1 4-4L17 3Z"/></svg>
+        Shovel
+      </button>
+      <button id="muteBtn" class="tool-btn" type="button" aria-label="Toggle sound">Sound: On</button>
+    </div>
+    <div class="seed-bar" id="seedBar"></div>
+    <div class="hud-right">
+      <div class="wave-info">
+        <span>Wave</span>
+        <strong id="waveLabel">0 / 8</strong>
+      </div>
+      <div class="wave-track"><div class="wave-fill" id="waveFill"></div></div>
+    </div>
+  </header>
+
+  <div class="board-wrap">
+    <canvas id="board" width="1000" height="700"></canvas>
+
+    <div class="overlay" id="startOverlay">
+      <div class="overlay-card">
+        <h1>Monsters Chew Plants</h1>
+        <p class="tagline">The horde is coming down five lanes. Grow your defenses, harvest sun, and hold the garden.</p>
+        <ul class="how-to">
+          <li><strong>1.</strong> Click falling suns to collect energy.</li>
+          <li><strong>2.</strong> Pick a seed card, then click a lawn tile to plant.</li>
+          <li><strong>3.</strong> Stop every monster — if one slips past your rake, the garden falls.</li>
+        </ul>
+        <button class="primary-btn" id="startBtn" type="button">Start Growing</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="endOverlay">
+      <div class="overlay-card">
+        <h1 id="endTitle">Game Over</h1>
+        <p class="tagline" id="endText"></p>
+        <button class="primary-btn" id="retryBtn" type="button">Play Again</button>
+      </div>
+    </div>
+
+    <div class="overlay hidden" id="pauseOverlay">
+      <div class="overlay-card">
+        <h1>Paused</h1>
+        <p class="tagline">Press P or the button below to keep growing.</p>
+        <button class="primary-btn" id="resumeBtn" type="button">Resume</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint">P = pause · An original lane-defense game. No copyrighted assets — every sprite is drawn in code.</p>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
