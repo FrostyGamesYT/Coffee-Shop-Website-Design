@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Menu — Amberleaf Coffee Roasters</title>
-<meta name="description" content="Espresso, filter, cold brew and whole-bean subscriptions from Amberleaf Coffee Roasters. Caramel sweetness, mint-bright finish.">
+<meta name="description" content="Espresso, filter, cold brew and whole beans from Amberleaf Coffee Roasters.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page">
@@ -18,142 +18,133 @@
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="index.html" data-link>
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 7c3 3.4 3 6.6 0 10-3-3.4-3-6.6 0-10Z" fill="currentColor"/><path d="M9 21h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </span>
       <span class="brand-word">Amberleaf</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html" data-link class="nav-link">Home</a>
       <a href="menu.html" data-link class="nav-link is-active">Menu</a>
       <a href="about.html" data-link class="nav-link">Our Story</a>
-      <a href="#beans" data-link class="nav-cta">Shop Beans</a>
+      <button class="cart-btn" type="button" aria-label="Open your order">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.4 11a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="cart-count">0</span>
+      </button>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <section class="page-hero">
-    <div class="hero-backdrop" aria-hidden="true">
-      <span class="orb orb-mint"></span>
-      <span class="orb orb-caramel"></span>
-      <span class="grain"></span>
-    </div>
     <div class="shell">
-      <p class="eyebrow rise">The Full List</p>
+      <p class="eyebrow rise">The Menu</p>
       <h1 class="page-title rise d1">Poured with precision</h1>
-      <p class="page-lead rise d2">Dialled in twice daily. Oat, almond and lactose-free milks at no extra charge. Every cup served with a tasting card.</p>
+      <p class="page-lead rise d2">Dialled in twice daily. Every cup weighed to the gram — add what you like to your order.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section menu-section">
     <div class="shell">
       <div class="menu-columns">
         <div class="menu-block reveal">
           <h2 class="menu-category">Espresso Bar</h2>
-          <ul class="menu-list">
-            <li class="menu-item">
-              <div class="menu-item-head"><h3>House Espresso</h3><span class="dots"></span><span class="price">$3.60</span></div>
-              <p>Caramel-forward Huila blend. Notes of toffee, red apple and toasted almond.</p>
-            </li>
-            <li class="menu-item">
-              <div class="menu-item-head"><h3>Cappuccino</h3><span class="dots"></span><span class="price">$4.80</span></div>
-              <p>Six-ounce classic, dense microfoam, dusted with single-estate cacao.</p>
-            </li>
-            <li class="menu-item featured">
-              <div class="menu-item-head"><h3>Caramel Dusk Latte <span class="pill pill-mint">Signature</span></h3><span class="dots"></span><span class="price">$6.20</span></div>
-              <p>Torched-sugar caramel, sea salt and a double shot. Our most ordered cup.</p>
-            </li>
-            <li class="menu-item">
-              <div class="menu-item-head"><h3>Velvet Mocha Noir</h3><span class="dots"></span><span class="price">$6.50</span></div>
-              <p>Seventy-percent Ecuadorian cacao, ristretto base, cacao-nib dust.</p>
-            </li>
-            <li class="menu-item">
-              <div class="menu-item-head"><h3>Flat White</h3><span class="dots"></span><span class="price">$5.10</span></div>
-              <p>Ristretto double in a ceramic tulip, satin texture throughout.</p>
-            </li>
-          </ul>
+          <div class="menu-item">
+            <div class="menu-item-head"><h3>House Espresso</h3><span class="dots"></span><span class="price">$3.60</span></div>
+            <p>Toffee, red apple, toasted almond.</p>
+            <button class="btn btn-small add-btn" type="button" data-item="House Espresso" data-price="3.60">Add to Order</button>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><h3>Cappuccino</h3><span class="dots"></span><span class="price">$4.80</span></div>
+            <p>Six-ounce classic with dense microfoam.</p>
+            <button class="btn btn-small add-btn" type="button" data-item="Cappuccino" data-price="4.80">Add to Order</button>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><h3>Caramel Dusk Latte</h3><span class="dots"></span><span class="price">$6.20</span></div>
+            <p>Torched-sugar caramel, sea salt, double shot.</p>
+            <button class="btn btn-small add-btn" type="button" data-item="Caramel Dusk Latte" data-price="6.20">Add to Order</button>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><h3>Flat White</h3><span class="dots"></span><span class="price">$5.10</span></div>
+            <p>Ristretto double, satin texture throughout.</p>
+            <button class="btn btn-small add-btn" type="button" data-item="Flat White" data-price="5.10">Add to Order</button>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><h3>Velvet Mocha Noir</h3><span class="dots"></span><span class="price">$6.50</span></div>
+            <p>Seventy-percent cacao on a ristretto base.</p>
+            <button class="btn btn-small add-btn" type="button" data-item="Velvet Mocha Noir" data-price="6.50">Add to Order</button>
+          </div>
         </div>
         <div class="menu-block reveal d1">
           <h2 class="menu-category">Filter &amp; Cold</h2>
-          <ul class="menu-list">
-            <li class="menu-item">
-              <div class="menu-item-head"><h3>V60 Single Origin</h3><span class="dots"></span><span class="price">$5.40</span></div>
-              <p>Rotating lot, brewed to order. Ask the bar for today's card.</p>
-            </li>
-            <li class="menu-item featured">
-              <div class="menu-item-head"><h3>Mint Grove Cold Brew <span class="pill pill-caramel">Signature</span></h3><span class="dots"></span><span class="price">$6.80</span></div>
-              <p>Eighteen-hour brew, cacao ice, muddled garden mint and tonic.</p>
-            </li>
-            <li class="menu-item">
-              <div class="menu-item-head"><h3>Aeropress for One</h3><span class="dots"></span><span class="price">$5.60</span></div>
-              <p>Three-minute immersion press, clean and syrupy. Choose any origin.</p>
-            </li>
-            <li class="menu-item">
-              <div class="menu-item-head"><h3>Batch Brew</h3><span class="dots"></span><span class="price">$4.20</span></div>
-              <p>The day-blend on drip, always under forty minutes from the grind.</p>
-            </li>
-            <li class="menu-item">
-              <div class="menu-item-head"><h3>Mint Cacao Frappé</h3><span class="dots"></span><span class="price">$6.90</span></div>
-              <p>Cold brew, dark chocolate, fresh mint and whipped cream. Summer only.</p>
-            </li>
-          </ul>
+          <div class="menu-item">
+            <div class="menu-item-head"><h3>V60 Single Origin</h3><span class="dots"></span><span class="price">$5.40</span></div>
+            <p>Rotating lot, brewed to order.</p>
+            <button class="btn btn-small add-btn" type="button" data-item="V60 Single Origin" data-price="5.40">Add to Order</button>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><h3>Mint Grove Cold Brew</h3><span class="dots"></span><span class="price">$6.80</span></div>
+            <p>Eighteen-hour brew, cacao ice, garden mint.</p>
+            <button class="btn btn-small add-btn" type="button" data-item="Mint Grove Cold Brew" data-price="6.80">Add to Order</button>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><h3>Aeropress for One</h3><span class="dots"></span><span class="price">$5.60</span></div>
+            <p>Three-minute press, clean and syrupy.</p>
+            <button class="btn btn-small add-btn" type="button" data-item="Aeropress for One" data-price="5.60">Add to Order</button>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><h3>Batch Brew</h3><span class="dots"></span><span class="price">$4.20</span></div>
+            <p>Day-blend on drip, never stale.</p>
+            <button class="btn btn-small add-btn" type="button" data-item="Batch Brew" data-price="4.20">Add to Order</button>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-head"><h3>Mint Cacao Frappé</h3><span class="dots"></span><span class="price">$6.90</span></div>
+            <p>Cold brew, dark chocolate, whipped cream.</p>
+            <button class="btn btn-small add-btn" type="button" data-item="Mint Cacao Frappé" data-price="6.90">Add to Order</button>
+          </div>
         </div>
-      </div>
-
-      <div class="pairing-band reveal">
-        <h2>Pairing of the season</h2>
-        <p>The Caramel Dusk Latte with a brown-butter shortbread, baked each morning in the roastery kitchen. Ask for the Amberleaf pairing when you order.</p>
-        <span class="pairing-price">$9.50 for both</span>
       </div>
     </div>
   </section>
 
-  <section class="section beans-band" id="beans">
+  <section class="band-mint">
     <div class="shell">
       <div class="section-head">
         <p class="eyebrow reveal">Whole Beans</p>
         <h2 class="section-title reveal">Take the roastery home</h2>
-        <p class="section-lead reveal">Roasted to order, shipped within twenty-four hours, in fully compostable 250&nbsp;g bags.</p>
+        <p class="section-lead reveal">Roasted to order and shipped within twenty-four hours, in compostable 250&nbsp;g bags.</p>
       </div>
       <div class="card-grid">
-        <article class="bean-card reveal">
-          <span class="bean-tag">Blend</span>
-          <div class="bean-photo">
-            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=900&auto=format&fit=crop" alt="Freshly roasted coffee beans in close-up" loading="lazy" width="900" height="563">
+        <article class="card card-light reveal">
+          <div class="card-photo">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=900&auto=format&fit=crop" alt="Espresso portafilters filled with ground coffee and beans" loading="lazy" width="900" height="675">
           </div>
           <h3>Dusk House Blend</h3>
-          <p class="bean-notes">Toffee · Red Apple · Almond</p>
-          <p>A forgiving everyday espresso that sings through milk. Colombia and Brazil.</p>
-          <div class="pour-foot"><span class="price">$16.00</span><span class="pill pill-caramel">250 g</span></div>
+          <p>Toffee · Red Apple · Almond</p>
+          <div class="card-foot">
+            <span class="price">$16.00</span>
+            <button class="btn btn-small add-btn" type="button" data-item="Dusk House Blend 250g" data-price="16.00">Add to Order</button>
+          </div>
         </article>
-        <article class="bean-card reveal d1">
-          <span class="bean-tag bean-tag-mint">Single Origin</span>
-          <div class="bean-photo">
-            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=900&auto=format&fit=crop" alt="Espresso portafilters filled with ground coffee and beans" loading="lazy" width="900" height="563">
+        <article class="card card-light reveal d1">
+          <div class="card-photo">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=900&auto=format&fit=crop" alt="Freshly roasted coffee beans in close-up" loading="lazy" width="900" height="675">
           </div>
           <h3>Huila Reserve</h3>
-          <p class="bean-notes">Caramel · Plum · Mint Leaf</p>
-          <p>A washed pink bourbon from Pitalito, roasted light for filter brewing.</p>
-          <div class="pour-foot"><span class="price">$21.00</span><span class="pill pill-mint">250 g</span></div>
+          <p>Caramel · Plum · Mint Leaf</p>
+          <div class="card-foot">
+            <span class="price">$21.00</span>
+            <button class="btn btn-small add-btn" type="button" data-item="Huila Reserve 250g" data-price="21.00">Add to Order</button>
+          </div>
         </article>
-        <article class="bean-card reveal d2">
-          <span class="bean-tag bean-tag-mint">Single Origin</span>
-          <div class="bean-photo">
-            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=900&auto=format&fit=crop" alt="A slow pour-over brewing over a glass carafe" loading="lazy" width="900" height="563">
+        <article class="card card-light reveal d2">
+          <div class="card-photo">
+            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=900&auto=format&fit=crop" alt="A slow pour-over brewing over a glass carafe" loading="lazy" width="900" height="675">
           </div>
           <h3>Yirgacheffe Dawn</h3>
-          <p class="bean-notes">Bergamot · Peach · Honeysuckle</p>
-          <p>Florals from the Gedeo zone, best as a slow V60 on a quiet morning.</p>
-          <div class="pour-foot"><span class="price">$23.00</span><span class="pill pill-mint">250 g</span></div>
+          <p>Bergamot · Peach · Honeysuckle</p>
+          <div class="card-foot">
+            <span class="price">$23.00</span>
+            <button class="btn btn-small add-btn" type="button" data-item="Yirgacheffe Dawn 250g" data-price="23.00">Add to Order</button>
+          </div>
         </article>
-      </div>
-      <div class="sub-band reveal">
-        <div>
-          <h3>The Amberleaf Subscription</h3>
-          <p>Two bags a month, always one blend and one single origin, with tasting cards and brew recipes included.</p>
-        </div>
-        <a class="btn btn-solid" href="about.html" data-link>Start a Subscription</a>
       </div>
     </div>
   </section>
@@ -161,20 +152,34 @@
 
 <footer class="site-footer">
   <div class="shell footer-inner">
-    <a class="brand" href="index.html" data-link>
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="24" height="24"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 7c3 3.4 3 6.6 0 10-3-3.4-3-6.6 0-10Z" fill="currentColor"/><path d="M9 21h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </span>
-      <span class="brand-word">Amberleaf</span>
-    </a>
+    <span class="brand-word">Amberleaf</span>
     <nav class="footer-nav" aria-label="Footer">
       <a href="index.html" data-link>Home</a>
       <a href="menu.html" data-link>Menu</a>
       <a href="about.html" data-link>Our Story</a>
     </nav>
-    <p class="footer-note">© 2025 Amberleaf Coffee Roasters · Roasted and poured with intent.</p>
+    <p class="footer-note">© 2025 Amberleaf Coffee Roasters</p>
   </div>
 </footer>
+
+<aside class="cart-panel" aria-label="Your order">
+  <div class="cart-head">
+    <h2>Your Order</h2>
+    <button class="cart-close" type="button" aria-label="Close your order">&times;</button>
+  </div>
+  <ul class="cart-items"></ul>
+  <p class="cart-empty">Your order is empty. Add something delicious.</p>
+  <div class="cart-total">
+    <span>Total</span>
+    <strong>$0.00</strong>
+  </div>
+  <button class="btn btn-mint cart-checkout" type="button" disabled>Place Order</button>
+</aside>
+<div class="cart-scrim"></div>
+
+<button class="to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
 
 <script src="js/main.js"></script>
 </body>

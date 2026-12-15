@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amberleaf Coffee Roasters — Slow Roasted, Simply Exceptional</title>
-<meta name="description" content="Amberleaf is a small-batch coffee roastery crafting single-origin espresso, filter brews and seasonal blends. Caramel sweetness, mint-bright finish.">
+<title>Amberleaf Coffee Roasters</title>
+<meta name="description" content="Slow-roasted single-origin coffee, poured with care at the Amberleaf roastery café.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page">
@@ -18,133 +18,98 @@
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="index.html" data-link>
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 7c3 3.4 3 6.6 0 10-3-3.4-3-6.6 0-10Z" fill="currentColor"/><path d="M9 21h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </span>
       <span class="brand-word">Amberleaf</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
       <a href="index.html" data-link class="nav-link is-active">Home</a>
       <a href="menu.html" data-link class="nav-link">Menu</a>
       <a href="about.html" data-link class="nav-link">Our Story</a>
-      <a href="menu.html#beans" data-link class="nav-cta">Shop Beans</a>
+      <button class="cart-btn" type="button" aria-label="Open your order">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.4 11a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8L4 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="cart-count">0</span>
+      </button>
     </nav>
   </div>
 </header>
 
 <main id="main">
   <section class="hero">
-    <div class="hero-backdrop" aria-hidden="true">
-      <span class="orb orb-caramel"></span>
-      <span class="orb orb-mint"></span>
-      <span class="grain"></span>
-    </div>
     <div class="shell hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow rise">Est. 2014 · Small Batch Roastery</p>
-        <h1 class="hero-title rise d1">Slow-roasted coffee for <em>quiet mornings</em> and <em>long conversations</em>.</h1>
-        <p class="hero-lead rise d2">We roast single-origin lots in copper drums, taste every batch at dawn, and pour only what we would drink ourselves. Slow coffee, made beautifully.</p>
+        <p class="eyebrow rise">Roastery Café · Est. 2014</p>
+        <h1 class="hero-title rise d1">Slow-roasted coffee for <em>quiet mornings</em>.</h1>
+        <p class="hero-lead rise d2">We roast single-origin lots in small batches, rest them three days, and pour them with care. Brown sugar sweetness, a clean mint-bright finish.</p>
         <div class="hero-actions rise d3">
-          <a class="btn btn-solid" href="menu.html" data-link>Explore the Menu</a>
-          <a class="btn btn-ghost" href="about.html" data-link>Meet the Roasters</a>
+          <a class="btn btn-mint" href="menu.html" data-link>View the Menu</a>
+          <a class="btn btn-line" href="about.html" data-link>Our Story</a>
         </div>
-        <ul class="hero-stats rise d4">
-          <li><strong>14</strong><span>origin partners</span></li>
-          <li><strong>72h</strong><span>rest before brewing</span></li>
-          <li><strong>9.4</strong><span>guest rating</span></li>
-        </ul>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <figure class="hero-photo float-slow">
-          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1000&auto=format&fit=crop" alt="Two cups of freshly brewed coffee raised in a toast" width="1000" height="750">
-        </figure>
-        <span class="badge-chip chip-a float-slower">Roasted daily · 06:00</span>
-        <span class="badge-chip chip-b float-slower2">Single origin · Huila, Colombia</span>
-      </div>
-    </div>
-    <a class="scroll-hint" href="#signature" data-anchor aria-label="Scroll to signature pours">
-      <span class="scroll-line" aria-hidden="true"></span>
-    </a>
-  </section>
-
-  <section class="section signature" id="signature">
-    <div class="shell">
-      <div class="section-head">
-        <p class="eyebrow reveal">Signature Pours</p>
-        <h2 class="section-title reveal">Three cups we are known for</h2>
-        <p class="section-lead reveal">Every recipe is weighed to the gram and dialled in twice a day. These are the pours our regulars come back for.</p>
-      </div>
-      <div class="card-grid">
-        <article class="pour-card reveal">
-          <div class="pour-photo">
-            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=900&auto=format&fit=crop" alt="Steamed milk poured into a latte, forming delicate art" loading="lazy" width="900" height="675">
-          </div>
-          <h3>Caramel Dusk Latte</h3>
-          <p>Double shot of our house Huila blend, folded into torched-sugar caramel milk and finished with a whisper of sea salt.</p>
-          <div class="pour-foot"><span class="pill pill-mint">Espresso · Hot</span><span class="price">$6.20</span></div>
-        </article>
-        <article class="pour-card reveal d1">
-          <div class="pour-photo">
-            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=900&auto=format&fit=crop" alt="Iced coffee swirling with cream in a tall glass" loading="lazy" width="900" height="675">
-          </div>
-          <h3>Mint Grove Cold Brew</h3>
-          <p>Eighteen-hour cold brew over cacao ice, brightened with muddled garden mint and a dash of tonic for a clean, green lift.</p>
-          <div class="pour-foot"><span class="pill pill-caramel">Cold Brew · Iced</span><span class="price">$6.80</span></div>
-        </article>
-        <article class="pour-card reveal d2">
-          <div class="pour-photo">
-            <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?q=80&w=900&auto=format&fit=crop" alt="A layered iced mocha topped with cream" loading="lazy" width="900" height="675">
-          </div>
-          <h3>Velvet Mocha Noir</h3>
-          <p>Seventy-percent Ecuadorian cacao melted into a ristretto base, steamed to silk and dusted with roasted cacao nibs.</p>
-          <div class="pour-foot"><span class="pill pill-mint">Mocha · Hot</span><span class="price">$6.50</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section craft-band">
-    <div class="shell craft-grid">
-      <div class="craft-copy">
-        <p class="eyebrow reveal">The Amberleaf Way</p>
-        <h2 class="section-title reveal">Roasted slowly. Judged fiercely. Poured proudly.</h2>
-        <p class="reveal">Each lot rests for seventy-two hours after roasting so its sugars settle. We then cup every batch against a reference profile — anything that drifts becomes tomorrow's pastry-pairing, never your cup.</p>
-        <a class="text-link reveal" href="about.html" data-link>Read about our craft <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="craft-panel reveal d1">
-        <ol class="craft-steps">
-          <li><span class="step-num">01</span><div><h3>Source</h3><p>Direct lots from fourteen farms across South America and East Africa.</p></div></li>
-          <li><span class="step-num">02</span><div><h3>Roast</h3><p>Copper-drum profiles pulled at first crack, never rushed past second.</p></div></li>
-          <li><span class="step-num">03</span><div><h3>Rest</h3><p>Seventy-two hours of degassing to deepen caramel sweetness.</p></div></li>
-          <li><span class="step-num">04</span><div><h3>Pour</h3><p>Dialled in at dawn and dusk so every cup matches the recipe.</p></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="section quote-band">
-    <div class="shell">
-      <figure class="big-quote reveal">
-        <blockquote>“The most considered coffee room in the city. The Caramel Dusk Latte alone justifies the walk.”</blockquote>
-        <figcaption>The Morning Post · Café Review, 2024</figcaption>
+      <figure class="hero-photo rise d2">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1000&auto=format&fit=crop" alt="Two cups of freshly brewed coffee raised in a toast" width="1000" height="750">
       </figure>
     </div>
   </section>
 
-  <section class="section visit-band">
-    <div class="shell visit-grid">
-      <div class="visit-card reveal">
-        <figure class="visit-photo">
-          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop" alt="The warm interior of the Amberleaf café with rattan chairs and a plant-lined counter" loading="lazy" width="1200" height="675">
-        </figure>
-        <h2>Visit the roastery café</h2>
-        <p>Oak, brass and quiet corners. Stay for one pour or settle in for three.</p>
-        <ul class="visit-list">
-          <li><span>Address</span><strong>27 Larkspur Lane, Riverside Quarter</strong></li>
-          <li><span>Hours</span><strong>Mon – Fri · 7:00 – 18:00<br>Sat – Sun · 8:00 – 16:00</strong></li>
-          <li><span>Reservations</span><strong>hello@amberleafcoffee.com</strong></li>
-        </ul>
-        <a class="btn btn-solid" href="menu.html#beans" data-link>Browse Whole Beans</a>
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow reveal">Customer Favourites</p>
+        <h2 class="section-title reveal">Three cups, done properly</h2>
+      </div>
+      <div class="card-grid">
+        <article class="card reveal">
+          <div class="card-photo">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=900&auto=format&fit=crop" alt="Steamed milk poured into a latte, forming delicate art" loading="lazy" width="900" height="675">
+          </div>
+          <h3>Caramel Dusk Latte</h3>
+          <p>Double espresso folded into torched-sugar caramel milk with a pinch of sea salt.</p>
+          <div class="card-foot">
+            <span class="price">$6.20</span>
+            <button class="btn btn-small add-btn" type="button" data-item="Caramel Dusk Latte" data-price="6.20">Add to Order</button>
+          </div>
+        </article>
+        <article class="card reveal d1">
+          <div class="card-photo">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=900&auto=format&fit=crop" alt="Iced coffee swirling with cream in a tall glass" loading="lazy" width="900" height="675">
+          </div>
+          <h3>Mint Grove Cold Brew</h3>
+          <p>Eighteen-hour cold brew over cacao ice, brightened with fresh garden mint.</p>
+          <div class="card-foot">
+            <span class="price">$6.80</span>
+            <button class="btn btn-small add-btn" type="button" data-item="Mint Grove Cold Brew" data-price="6.80">Add to Order</button>
+          </div>
+        </article>
+        <article class="card reveal d2">
+          <div class="card-photo">
+            <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=900&auto=format&fit=crop" alt="Freshly roasted coffee beans in close-up" loading="lazy" width="900" height="675">
+          </div>
+          <h3>Dusk House Blend</h3>
+          <p>Our everyday espresso blend — toffee, red apple and almond. Roasted to order.</p>
+          <div class="card-foot">
+            <span class="price">$16.00</span>
+            <button class="btn btn-small add-btn" type="button" data-item="Dusk House Blend 250g" data-price="16.00">Add to Order</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-mint">
+    <div class="shell steps-grid">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Source</h3>
+        <p>Direct lots from fourteen farms we visit twice a year.</p>
+      </div>
+      <div class="step reveal d1">
+        <span class="step-num">02</span>
+        <h3>Roast</h3>
+        <p>Small copper-drum batches, pulled sweet of the smoke point.</p>
+      </div>
+      <div class="step reveal d2">
+        <span class="step-num">03</span>
+        <h3>Pour</h3>
+        <p>Dialled in twice a day and weighed to the gram.</p>
       </div>
     </div>
   </section>
@@ -152,20 +117,34 @@
 
 <footer class="site-footer">
   <div class="shell footer-inner">
-    <a class="brand" href="index.html" data-link>
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="24" height="24"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 7c3 3.4 3 6.6 0 10-3-3.4-3-6.6 0-10Z" fill="currentColor"/><path d="M9 21h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      </span>
-      <span class="brand-word">Amberleaf</span>
-    </a>
+    <span class="brand-word">Amberleaf</span>
     <nav class="footer-nav" aria-label="Footer">
       <a href="index.html" data-link>Home</a>
       <a href="menu.html" data-link>Menu</a>
       <a href="about.html" data-link>Our Story</a>
     </nav>
-    <p class="footer-note">© 2025 Amberleaf Coffee Roasters · Roasted and poured with intent.</p>
+    <p class="footer-note">© 2025 Amberleaf Coffee Roasters</p>
   </div>
 </footer>
+
+<aside class="cart-panel" aria-label="Your order">
+  <div class="cart-head">
+    <h2>Your Order</h2>
+    <button class="cart-close" type="button" aria-label="Close your order">&times;</button>
+  </div>
+  <ul class="cart-items"></ul>
+  <p class="cart-empty">Your order is empty. Add something delicious.</p>
+  <div class="cart-total">
+    <span>Total</span>
+    <strong>$0.00</strong>
+  </div>
+  <button class="btn btn-mint cart-checkout" type="button" disabled>Place Order</button>
+</aside>
+<div class="cart-scrim"></div>
+
+<button class="to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
 
 <script src="js/main.js"></script>
 </body>

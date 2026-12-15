@@ -16,8 +16,6 @@
     const link = event.target.closest("a");
     if (!link || link.target === "_blank" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-    if (link.hasAttribute("data-anchor")) return;
-
     const href = link.getAttribute("href");
     if (!href || href.startsWith("mailto:") || href.startsWith("tel:")) return;
 
@@ -33,19 +31,10 @@
 
     const url = new URL(href, window.location.href);
     if (url.origin !== window.location.origin) return;
-    if (url.pathname === window.location.pathname && !url.hash) {
+    if (url.pathname === window.location.pathname) {
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
-    }
-    if (url.pathname === window.location.pathname && url.hash) {
-      const target = document.querySelector(url.hash);
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        window.history.pushState(null, "", url.hash);
-        return;
-      }
     }
 
     event.preventDefault();
@@ -81,10 +70,144 @@
     });
   }
 
-  const header = document.querySelector(".site-header");
-  if (header) {
-    window.addEventListener("scroll", function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
-    }, { passive: true });
+  const cart = new Map();
+
+  const cartPanel = document.querySelector(".cart-panel");
+  const cartScrim = document.querySelector(".cart-scrim");
+  const cartOpenBtns = document.querySelectorAll(".cart-btn");
+  const cartCloseBtn = document.querySelector(".cart-close");
+  const cartItemsEl = document.querySelector(".cart-items");
+  const cartEmptyEl = document.querySelector(".cart-empty");
+  const cartTotalEl = document.querySelector(".cart-total strong");
+  const cartCheckoutBtn = document.querySelector(".cart-checkout");
+  const cartCountEls = document.querySelectorAll(".cart-count");
+
+  function money(value) {
+    return "$" + value.toFixed(2);
   }
+
+  function cartCount() {
+    let count = 0;
+    cart.forEach(function (entry) {
+      count += entry.qty;
+    });
+    return count;
+  }
+
+  function cartTotal() {
+    let total = 0;
+    cart.forEach(function (entry) {
+      total += entry.price * entry.qty;
+    });
+    return total;
+  }
+
+  function renderCart() {
+    cartItemsEl.innerHTML = "";
+    cart.forEach(function (entry, name) {
+      const li = document.createElement("li");
+      li.innerHTML =
+        '<span class="cart-item-name"></span>' +
+        '<span class="cart-item-price"></span>' +
+        '<span class="cart-item-controls">' +
+        '<button class="qty-btn" type="button" data-action="minus" aria-label="Remove one">−</button>' +
+        '<span class="cart-qty"></span>' +
+        '<button class="qty-btn" type="button" data-action="plus" aria-label="Add one">+</button>' +
+        '<button class="cart-remove" type="button" data-action="remove">Remove</button>' +
+        "</span>";
+      li.querySelector(".cart-item-name").textContent = name;
+      li.querySelector(".cart-item-price").textContent = money(entry.price * entry.qty);
+      li.querySelector(".cart-qty").textContent = entry.qty;
+      li.querySelector('[data-action="minus"]').dataset.item = name;
+      li.querySelector('[data-action="plus"]').dataset.item = name;
+      li.querySelector('[data-action="remove"]').dataset.item = name;
+      cartItemsEl.appendChild(li);
+    });
+
+    const count = cartCount();
+    cartCountEls.forEach(function (el) {
+      el.textContent = count;
+    });
+    cartTotalEl.textContent = money(cartTotal());
+    cartEmptyEl.classList.toggle("hidden", count > 0);
+    cartCheckoutBtn.disabled = count === 0;
+    cartCheckoutBtn.textContent = "Place Order";
+  }
+
+  function bumpBadge() {
+    cartCountEls.forEach(function (el) {
+      el.classList.remove("bump");
+      void el.offsetWidth;
+      el.classList.add("bump");
+    });
+  }
+
+  document.addEventListener("click", function (event) {
+    const addBtn = event.target.closest(".add-btn");
+    if (addBtn) {
+      const name = addBtn.dataset.item;
+      const price = parseFloat(addBtn.dataset.price);
+      const entry = cart.get(name) || { price: price, qty: 0 };
+      entry.qty += 1;
+      cart.set(name, entry);
+      renderCart();
+      bumpBadge();
+      addBtn.textContent = "Added ✓";
+      window.setTimeout(function () {
+        addBtn.textContent = "Add to Order";
+      }, 1200);
+      return;
+    }
+
+    if (event.target.closest(".cart-btn")) {
+      cartPanel.classList.add("is-open");
+      cartScrim.classList.add("is-open");
+      return;
+    }
+
+    if (event.target.closest(".cart-close") || event.target === cartScrim) {
+      cartPanel.classList.remove("is-open");
+      cartScrim.classList.remove("is-open");
+      return;
+    }
+
+    const qtyBtn = event.target.closest(".qty-btn, .cart-remove");
+    if (qtyBtn) {
+      const name = qtyBtn.dataset.item;
+      const action = qtyBtn.dataset.action;
+      const entry = cart.get(name);
+      if (!entry) return;
+      if (action === "plus") entry.qty += 1;
+      if (action === "minus") entry.qty -= 1;
+      if (action === "remove" || entry.qty <= 0) {
+        cart.delete(name);
+      }
+      renderCart();
+      return;
+    }
+
+    if (event.target.closest(".cart-checkout")) {
+      cartCheckoutBtn.textContent = "Order placed — see you soon ✓";
+      cartCheckoutBtn.disabled = true;
+      window.setTimeout(function () {
+        cart.clear();
+        renderCart();
+        cartPanel.classList.remove("is-open");
+        cartScrim.classList.remove("is-open");
+      }, 1800);
+    }
+  });
+
+  const toTop = document.querySelector(".to-top");
+  if (toTop) {
+    window.addEventListener("scroll", function () {
+      toTop.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  renderCart();
 })();
